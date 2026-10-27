@@ -9,7 +9,7 @@ in
   imports = [
     ./hardware-configuration.nix
     ../../common/default-configuration.nix
-    ../../common/desktop-environments/cosmic.nix
+    ../../common/desktop-environments/kde.nix
   ];
 
   # Passing variables to modules imported above
@@ -26,14 +26,20 @@ in
   # services.libinput.enable = false;
   # services.libinput.touchpad.sendEventsMode = "disabled";
 
+  networking.firewall = rec {
+    allowedTCPPortRanges = [ { from = 1714; to = 1764; } ];
+    allowedUDPPortRanges = allowedTCPPortRanges;
+  };
+
   home-manager.users."${username}" = {
     imports = [
       ../../common/default-home.nix
-      # {
-      #   home.packages = with pkgs; [
-      #     ... Add new packages here
-      #   ];
-      # }
+      {
+        home.packages = with pkgs; [
+          # ... Add new packages here
+          kdePackages.kdeconnect-kde
+        ];
+      }
     ];
   };
 }
