@@ -21,6 +21,9 @@ in
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelParams = [ "mem_sleep_default=deep" ];
 
+  hardware.bluetooth.enable = true;
+  hardware.bluetooth.powerOnBoot = true;
+
   # Enable touchpad support (enabled default in most desktopManager).
   # TODO: automated configuration file, write `services.xserver.libinput.enable, but this option has been renamed. Consider making an issue for this.
   # services.libinput.enable = false;
