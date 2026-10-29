@@ -9,7 +9,7 @@ in
   imports = [
     ./hardware-configuration.nix
     ../../common/default-configuration.nix
-    ../../common/desktop-environments/cosmic.nix
+    ../../common/desktop-environments/kde.nix
   ];
 
   # Passing variables to modules imported above
@@ -21,19 +21,28 @@ in
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelParams = [ "mem_sleep_default=deep" ];
 
+  hardware.bluetooth.enable = true;
+  hardware.bluetooth.powerOnBoot = true;
+
   # Enable touchpad support (enabled default in most desktopManager).
   # TODO: automated configuration file, write `services.xserver.libinput.enable, but this option has been renamed. Consider making an issue for this.
   # services.libinput.enable = false;
   # services.libinput.touchpad.sendEventsMode = "disabled";
 
+  networking.firewall = rec {
+    allowedTCPPortRanges = [ { from = 1714; to = 1764; } ];
+    allowedUDPPortRanges = allowedTCPPortRanges;
+  };
+
   home-manager.users."${username}" = {
     imports = [
       ../../common/default-home.nix
-      # {
-      #   home.packages = with pkgs; [
-      #     ... Add new packages here
-      #   ];
-      # }
+      {
+        home.packages = with pkgs; [
+          # ... Add new packages here
+          kdePackages.kdeconnect-kde
+        ];
+      }
     ];
   };
 }
