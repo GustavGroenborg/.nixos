@@ -55,8 +55,9 @@ in
   home-manager.users."${username}" = {
     imports = [
       ../../common/default-home.nix
-      {
+      ({ hushmic, ... }: {
         home.packages = with pkgs; [
+          prismlauncher
           steam
           kdePackages.kdeconnect-kde
           (aspellWithDicts (dicts: with dicts; [
@@ -64,8 +65,10 @@ in
             en-computers
             en-science
           ]))
+
+          hushmic.packages.${pkgs.system}.default
         ];
-      }
+      })
     ];
   };
 }
