@@ -40,6 +40,7 @@ in
       {
         home.packages = with pkgs; [
           # ... Add new packages here
+          anki
           kdePackages.kdeconnect-kde
         ];
       }
