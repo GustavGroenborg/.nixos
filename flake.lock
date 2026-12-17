@@ -107,7 +107,28 @@
         "hushmic": "hushmic",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_2",
-        "nixpkgs-unstable": "nixpkgs-unstable"
+        "nixpkgs-unstable": "nixpkgs-unstable",
+        "stregsystemet-cli": "stregsystemet-cli"
+      }
+    },
+    "stregsystemet-cli": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797508075,
+        "narHash": "sha256-Mrucqe3i4vBG60wmRemaCDQq/Cly0ggWugZjMWJY/H4=",
+        "owner": "GustavGroenborg",
+        "repo": "stregsystemet-cli",
+        "rev": "1ccbb17a1ec1a773af2c4d9a823336104308a1ac",
+        "type": "github"
+      },
+      "original": {
+        "owner": "GustavGroenborg",
+        "repo": "stregsystemet-cli",
+        "type": "github"
       }
     }
   },

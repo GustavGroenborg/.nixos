@@ -16,6 +16,10 @@
 
     # Other packages
     hushmic.url = "github:Fovty/hushmic-nix";
+    stregsystemet-cli = {
+      url = "github:GustavGroenborg/stregsystemet-cli";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   
   outputs = { hushmic, nixpkgs, nixos-hardware, home-manager, ... }@inputs:
@@ -31,6 +35,7 @@
         nixosConfigurations = {
           t480 = nixpkgs.lib.nixosSystem {
             inherit system;
+            specialArgs = { inherit inputs; };
             modules = [
               ./hosts/t480/configuration.nix
               home-manager.nixosModules.home-manager

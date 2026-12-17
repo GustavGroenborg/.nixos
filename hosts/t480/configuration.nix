@@ -4,7 +4,7 @@ let
   hostname     = "t480";
   stateVersion = "25.11";
 in
-{ config, pkgs, ... }: {
+{ config, pkgs, inputs, ... }: {
   
   imports = [
     ./hardware-configuration.nix
@@ -20,6 +20,10 @@ in
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelParams = [ "mem_sleep_default=deep" ];
+
+  environment.systemPackages = [
+    inputs.stregsystemet-cli.packages.${pkgs.stdenv.hostPlatform.system}.default
+  ];
 
   hardware.bluetooth.enable = true;
   hardware.bluetooth.powerOnBoot = true;
