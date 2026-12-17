@@ -13,9 +13,12 @@
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Other packages
+    hushmic.url = "github:Fovty/hushmic-nix";
   };
   
-  outputs = { nixpkgs, nixos-hardware, home-manager, ... }@inputs:
+  outputs = { hushmic, nixpkgs, nixos-hardware, home-manager, ... }@inputs:
     let
       system = "x86_64-linux";
       pkgs = import inputs.nixpkgs { inherit system; };
@@ -46,7 +49,7 @@
               {
                 home-manager.useGlobalPkgs   = true;
                 home-manager.useUserPackages = true;
-                home-manager.extraSpecialArgs = { inherit pkgs-unstable; };
+                home-manager.extraSpecialArgs = { inherit hushmic pkgs-unstable; };
               }
             ]
             ++ (with nixos-hardware.nixosModules; [

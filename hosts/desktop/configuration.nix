@@ -24,6 +24,7 @@ in
 
   boot.kernelParams = [
     "split_lock_mitigate=0"
+    "usbcore.autosuspend=-1"
   ];
 
   boot.kernel.sysctl = {
@@ -46,6 +47,12 @@ in
 
   programs.coolercontrol.enable = true;
   programs.gamemode.enable = true;
+  programs.steam = {
+    enable = true;
+    extraCompatPackages = with pkgs; [
+      proton-ge-bin
+    ];
+  };
 
   services.scx = {
     enable    = true;
@@ -55,17 +62,27 @@ in
   home-manager.users."${username}" = {
     imports = [
       ../../common/default-home.nix
-      {
+      ({ hushmic, ... }: {
         home.packages = with pkgs; [
-          steam
+          prismlauncher
           kdePackages.kdeconnect-kde
           (aspellWithDicts (dicts: with dicts; [
             en
             en-computers
             en-science
           ]))
+
+          hushmic.packages.${pkgs.system}.default
         ];
-      }
+
+        programs.vscode = {
+          enable = true;
+          profiles.default.extensions = with pkgs.vscode-extensions; [
+            vscodevim.vim
+            golang.go
+          ];
+        };
+      })
     ];
   };
 }
